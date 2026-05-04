@@ -16,8 +16,8 @@ class SeedData:
         return Cart(cart_id=cart_id, outlet=outlet, user=user)
 
     @staticmethod
-    def create_store(outlet_name: str, store_id: str) -> GroceryStore:
-        return GroceryStore(name=outlet_name, outlet_id=store_id)
+    def create_store(outlet_name: str, store_id: str, delivery_minutes: int = 90) -> GroceryStore:
+        return GroceryStore(name=outlet_name, outlet_id=store_id, delivery_minutes=delivery_minutes)
 
     @staticmethod
     def create_user(user_id: str, first_name: str, last_name: str) -> User:
@@ -46,8 +46,8 @@ class SeedData:
         )
 
 
-store101 = SeedData.create_store("Fresh Picks", "store101")
-store102 = SeedData.create_store("Natural Choice", "store102")
+store101 = SeedData.create_store("Fresh Picks", "store101", delivery_minutes=30)
+store102 = SeedData.create_store("Natural Choice", "store102", delivery_minutes=60)
 user101 = SeedData.create_user("user101", "John", "Doe")
 
 cart_for_users = {

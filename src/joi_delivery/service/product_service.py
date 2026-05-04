@@ -12,3 +12,7 @@ class ProductService:
             if product.product_id == product_id and product.store and product.store.outlet_id == outlet_id:
                 return product
         return None
+
+    def search_products(self, query: str) -> List[GroceryProduct]:
+        query_lower = query.lower()
+        return [p for p in self.products if query_lower in p.product_name.lower()]

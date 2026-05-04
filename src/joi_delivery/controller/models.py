@@ -11,3 +11,15 @@ class CartProductInfo(BaseModel):
     cart: dict
     product: dict
     selling_price: float | None = None
+
+class StockResponse(BaseModel):
+    product_id: str
+    product_name: str
+    available_stock: int
+    threshold: int
+
+class InventoryHealthResponse(BaseModel):
+    store_id: str
+    store_name: str
+    low_stock: list[StockResponse]
+    healthy_stock: list[StockResponse]

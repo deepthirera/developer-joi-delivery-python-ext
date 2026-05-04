@@ -9,6 +9,8 @@ from starlette.responses import JSONResponse
 from joi_delivery.generator.app_initializer import initialize_data
 from joi_delivery.router import router
 from joi_delivery.service.cart_service import CartService
+from joi_delivery.service.delivery_service import DeliveryService
+from joi_delivery.service.inventory_service import InventoryService
 from joi_delivery.service.product_service import ProductService
 from joi_delivery.service.user_service import UserService
 
@@ -31,6 +33,11 @@ def create_app() -> FastAPI:
         user_service=app.state.user_service,
         product_service=app.state.product_service,
         cart_for_users=seed_data["cart_for_users"],
+    )
+    app.state.delivery_service = DeliveryService(stores=seed_data["stores"])
+    app.state.inventory_service = InventoryService(
+        stores=seed_data["stores"],
+        products=seed_data["grocery_products"],
     )
 
     logger.info("Services initialized with static seed data")
