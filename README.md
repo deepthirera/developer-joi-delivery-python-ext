@@ -70,6 +70,25 @@ Dummy Products for Stores to sell and users to buy from.
 
 - Python 3.12+
 - Poetry (for dependency management)
+- [Ollama](https://ollama.com)
+
+### Ollama Setup
+
+1. **Install Ollama** from [ollama.com](https://ollama.com)
+
+2. **Pull the model**
+
+   ```bash
+   ollama pull llama3.2
+   ```
+
+   > `llama3.2:latest` is verified to work with this setup.
+
+3. **Verify it works**
+
+   ```bash
+   ollama run llama3.2 "hello"
+   ```
 
 ### Installation
 
