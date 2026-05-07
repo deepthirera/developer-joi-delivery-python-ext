@@ -16,6 +16,12 @@ loguru = "^0.7.2"
 python = "^3.12"
 uvicorn = "^0.29.0"
 
+[tool.poetry.group.agent]
+optional = true
+[tool.poetry.group.agent.dependencies]
+langchain = ">=0.1.0"
+langchain-ollama = ">=0.1.0"
+
 [tool.poetry.group.dev]
 optional = true
 [tool.poetry.group.dev.dependencies]

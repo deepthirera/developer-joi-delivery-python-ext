@@ -27,7 +27,7 @@ class TestCartController:
 
     @pytest.fixture
     def sample_store(self):
-        return GroceryStore(name="Fresh Picks", description="Fresh grocery store", outlet_id="store101")
+        return GroceryStore(name="Fresh Picks", description="Fresh grocery store", outlet_id="store101", delivery_minutes=30)
 
     @pytest.fixture
     def sample_product(self, sample_store):
@@ -81,6 +81,7 @@ class TestCartController:
                 name="Fresh Picks",
                 description="Fresh grocery store",
                 outlet_id="store101",
+                delivery_minutes=30,
             ),
             user=User(
                 user_id="user101",

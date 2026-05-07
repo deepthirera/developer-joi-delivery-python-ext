@@ -1,11 +1,28 @@
+import os
+
+import httpx
 from fastapi import APIRouter
 
 router = APIRouter(tags=["system"])
+
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
 
 @router.get("/health")
 async def health_check():
     return {"status": "healthy"}
+
+
+@router.get("/ollama/health")
+async def ollama_health():
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            response = await client.get(f"{OLLAMA_BASE_URL}/api/tags")
+            response.raise_for_status()
+            models = [m["name"] for m in response.json().get("models", [])]
+            return {"status": "reachable", "url": OLLAMA_BASE_URL, "models": models}
+    except Exception as e:
+        return {"status": "unreachable", "url": OLLAMA_BASE_URL, "error": str(e)}
 
 
 @router.get("/")

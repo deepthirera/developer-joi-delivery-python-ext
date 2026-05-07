@@ -7,6 +7,7 @@ from dataclasses import dataclass
 class Outlet:
     name: str
     outlet_id: str
+    delivery_minutes: int
     description: str | None = None
 
     def to_json(self):
