@@ -8,7 +8,7 @@ router = APIRouter(prefix="/products", tags=["products"])
 
 @router.get("/search")
 def search_products(
-    q: str = Query(..., description="Partial or full product name"),
+    q: str = Query(..., min_length=3, description="Partial or full product name (minimum 3 characters)"),
     product_service: ProductService = Depends(get_product_service),
 ):
     results = product_service.search_products(q)

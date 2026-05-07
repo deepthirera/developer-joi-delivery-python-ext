@@ -8,7 +8,6 @@ from .outlet import Outlet
 
 @dataclass
 class GroceryStore(Outlet):
-    delivery_minutes: int = 90
     inventory: set[GroceryProduct] = field(default_factory=set)
 
     def to_json(self):

@@ -4,21 +4,23 @@ from typing import List
 from ..domain.grocery_product import GroceryProduct
 from ..domain.grocery_store import GroceryStore
 
+STOCK_LEVEL_LOW = "low"
+STOCK_LEVEL_HEALTHY = "healthy"
+
 
 @dataclass
 class ProductStockStatus:
     product_id: str
     product_name: str
     available_stock: int
-    threshold: int
+    stock_level: str
 
 
 @dataclass
 class InventoryHealthReport:
     store_id: str
     store_name: str
-    low_stock: List[ProductStockStatus]
-    healthy_stock: List[ProductStockStatus]
+    stocks: List[ProductStockStatus]
 
 
 class InventoryService:
@@ -33,23 +35,16 @@ class InventoryService:
 
         store_products = [p for p in self.products if p.store and p.store.outlet_id == store_id]
 
-        low_stock = []
-        healthy_stock = []
+        stocks = []
         for p in store_products:
-            status = ProductStockStatus(
-                product_id=p.product_id,
-                product_name=p.product_name,
-                available_stock=p.available_stock,
-                threshold=p.threshold,
+            stock_level = STOCK_LEVEL_LOW if p.available_stock <= p.threshold else STOCK_LEVEL_HEALTHY
+            stocks.append(
+                ProductStockStatus(
+                    product_id=p.product_id,
+                    product_name=p.product_name,
+                    available_stock=p.available_stock,
+                    stock_level=stock_level,
+                )
             )
-            if p.available_stock <= p.threshold:
-                low_stock.append(status)
-            else:
-                healthy_stock.append(status)
 
-        return InventoryHealthReport(
-            store_id=store_id,
-            store_name=store.name,
-            low_stock=low_stock,
-            healthy_stock=healthy_stock,
-        )
+        return InventoryHealthReport(store_id=store_id, store_name=store.name, stocks=stocks)

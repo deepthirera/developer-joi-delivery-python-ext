@@ -16,7 +16,7 @@ class SeedData:
         return Cart(cart_id=cart_id, outlet=outlet, user=user)
 
     @staticmethod
-    def create_store(outlet_name: str, store_id: str, delivery_minutes: int = 90) -> GroceryStore:
+    def create_store(outlet_name: str, store_id: str, delivery_minutes: int) -> GroceryStore:
         return GroceryStore(name=outlet_name, outlet_id=store_id, delivery_minutes=delivery_minutes)
 
     @staticmethod
@@ -34,14 +34,14 @@ class SeedData:
         return random.randint(min_val, max_val)
 
     @staticmethod
-    def create_grocery_product(product_name: str, product_id: str, store: GroceryStore) -> GroceryProduct:
+    def create_grocery_product(product_name: str, product_id: str, store: GroceryStore, available_stock: int = 30) -> GroceryProduct:
         return GroceryProduct(
             product_name=product_name,
             product_id=product_id,
             mrp=10.5,
             weight=500.00,
             threshold=10,
-            available_stock=30,
+            available_stock=available_stock,
             store=store,
         )
 
@@ -49,19 +49,21 @@ class SeedData:
 store101 = SeedData.create_store("Fresh Picks", "store101", delivery_minutes=30)
 store102 = SeedData.create_store("Natural Choice", "store102", delivery_minutes=60)
 user101 = SeedData.create_user("user101", "John", "Doe")
+user102 = SeedData.create_user("user102", "Henry", "Ananth")
 
 cart_for_users = {
     "user101": SeedData.create_cart_for_user("user101", "John", "Doe", "cart101", store101, user101),
-    "user102": SeedData.create_cart_for_user("user102", "Rachel", "Zane", "cart102", store101, user101),
+    "user102": SeedData.create_cart_for_user("user102", "Rachel", "Zane", "cart102", store101, user102),
 }
 
 grocery_products = [
     SeedData.create_grocery_product("Wheat Bread", "product101", store101),
     SeedData.create_grocery_product("Spinach", "product102", store101),
     SeedData.create_grocery_product("Crackers", "product103", store101),
+    SeedData.create_grocery_product("Olive Oil", "product104", store101, available_stock=5),
 ]
 
-users = [user101]
+users = [user101, user102]
 stores = [store101, store102]
 
 

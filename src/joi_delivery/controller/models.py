@@ -16,10 +16,9 @@ class StockResponse(BaseModel):
     product_id: str
     product_name: str
     available_stock: int
-    threshold: int
+    stock_level: str
 
 class InventoryHealthResponse(BaseModel):
     store_id: str
     store_name: str
-    low_stock: list[StockResponse]
-    healthy_stock: list[StockResponse]
+    stocks: list[StockResponse]

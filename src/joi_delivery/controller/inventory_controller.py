@@ -21,22 +21,13 @@ def fetch_store_inventory_health(
     return InventoryHealthResponse(
         store_id=report.store_id,
         store_name=report.store_name,
-        low_stock=[
+        stocks=[
             StockResponse(
                 product_id=p.product_id,
                 product_name=p.product_name,
                 available_stock=p.available_stock,
-                threshold=p.threshold,
+                stock_level=p.stock_level,
             )
-            for p in report.low_stock
-        ],
-        healthy_stock=[
-            StockResponse(
-                product_id=p.product_id,
-                product_name=p.product_name,
-                available_stock=p.available_stock,
-                threshold=p.threshold,
-            )
-            for p in report.healthy_stock
+            for p in report.stocks
         ],
     )
